@@ -15,14 +15,14 @@ env:
   # 'release' (pinned by tag) or 'artifact' (pinned by run id)
   DRIVER_GEN2_SOURCE: release
   # release tag, used when DRIVER_GEN2_SOURCE=release
-  DRIVER_GEN2_VERSION: v2.5.0
+  DRIVER_GEN2_VERSION: v2.5.1
   # driver workflow run id, used when DRIVER_GEN2_SOURCE=artifact
   # -> https://github.com/Q-ANT-GmbH/qant_native_computing_driver/actions/runs/36992977797
   DRIVER_GEN2_RUN_ID: "41432564786"
 
   # --- qant_native_computing_driver_gen2plus (separate private repo) ---
   DRIVER_GEN2PLUS_SOURCE: release
-  DRIVER_GEN2PLUS_VERSION: "v0.1.0"
+  DRIVER_GEN2PLUS_VERSION: "v1.0.0"
   # driver workflow run id, used when DRIVER_GEN2PLUS_SOURCE=artifact
   DRIVER_GEN2PLUS_RUN_ID: "42646606733"
 
