@@ -1,3 +1,10 @@
+qant-native-computing-toolkit (2.4.2-0) stable; urgency=low
+
+  * Bugfix: Accumulate calc_kan_layer in f32 instead of bf16.
+  * Bugfix: Added descriptive error message for stale Python backend.
+
+ -- Q.ANT GmbH <info@qant.de>  Thu, 10 Dec 2026 12:00:00 +0000
+
 qant-native-computing-toolkit (2.4.1-0) stable; urgency=low
 
   * Bugfixes for batched inputs in conv_transpose, batchnorm, pooling and softmax.

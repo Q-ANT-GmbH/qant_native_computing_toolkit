@@ -1,6 +1,6 @@
 [package]
 name = "qant_native_computing_toolkit"
-version = "2.4.1"
+version = "2.4.2"
 edition = "2024"
 rust-version = "1.93"
 license = "Apache-2.0"
