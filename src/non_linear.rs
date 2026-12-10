@@ -73,8 +73,13 @@ pub fn softmax_fprop<'b>(
         .data()
         .chunks(n_channels)
         .flat_map(|row| {
-            let sum: Value = row.iter().map(|&e| e.exp()).sum();
-            row.iter().map(move |&e| e.exp() / sum)
+            let max = row
+                .iter()
+                .map(|e| e.to_f32())
+                .fold(f32::NEG_INFINITY, f32::max);
+            let sum: f32 = row.iter().map(|e| (e.to_f32() - max).exp()).sum();
+            row.iter()
+                .map(move |e| Value::from_f32((e.to_f32() - max).exp() / sum))
         })
         .collect();
 
@@ -275,17 +280,33 @@ mod tests {
         let res = softmax_fprop(0, &features).unwrap();
 
         let expected = test_utils::to_bf16s(&vec![
-            8.165836e-6,
-            0.026733398,
-            0.004425049,
-            0.0018081665,
+            8.225441e-6,
+            0.02685546875,
+            0.0044555664,
+            0.0018157959,
             0.009887695,
-            0.07470703,
+            0.07519531,
             0.27148438,
             0.609375,
         ]);
 
         assert_eq!(res.data(), expected);
+    }
+
+    #[test]
+    fn softmax_finite_shift_regression() {
+        let v = test_utils::to_bf16s(&vec![0., 0., 100., 100., -100., -100.]);
+        let features = QantTensor2::new(v, [3, 2]).unwrap();
+        let res = softmax_fprop(0, &features).unwrap();
+        assert_eq!(res.data(), test_utils::to_bf16s(&vec![0.5; 6]));
+    }
+
+    #[test]
+    fn softmax_large_finite_range() {
+        let v = test_utils::to_bf16s(&vec![-3.0e38_f32, 3.0e38_f32]);
+        let features = QantTensor2::new(v, [1, 2]).unwrap();
+        let res = softmax_fprop(0, &features).unwrap();
+        assert_eq!(res.data(), test_utils::to_bf16s(&vec![0., 1.]));
     }
 
     #[test]
